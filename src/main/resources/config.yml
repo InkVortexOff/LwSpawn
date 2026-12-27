@@ -1,0 +1,97 @@
+# ┌──────────────────────────────────────────────────────────────┐
+# │  LwSpawn — красивый спавн с градиентами и правами LuckPerms  │
+# └──────────────────────────────────────────────────────────────┘
+# Все тексты поддерживают MiniMessage (<gradient:...>, <bold>, <#ff0000>)
+# и старые &-коды (&a, &l, &#ff0000).
+
+settings:
+  # Название спавна по умолчанию для /spawn без аргументов
+  default-spawn: "main"
+
+  # true — для каждого спавна нужен отдельный перм lwspawn.spawn.<название>
+  per-spawn-permissions: false
+
+  # Проверять lwspawn.use для /spawn (false — /spawn доступен всем)
+  require-permission: true
+  # Если нод нигде не задан — брать дефолт из plugin.yml, а не «нет прав»
+  permission-fallback: true
+  # Оператор всегда проходит проверки
+  op-bypass: true
+
+  teleport:
+    # Задержка перед телепортом (сек). 0 — мгновенно
+    warmup-seconds: 3
+    # Кулдаун между телепортами (сек)
+    cooldown-seconds: 15
+    # Отменять телепорт, если игрок сдвинулся
+    cancel-on-move: true
+    move-threshold: 0.75
+    # Отменять телепорт, если игрок получил урон
+    cancel-on-damage: true
+
+  join:
+    use-spawn-location: true    # точка появления = спавн LwSpawn
+    only-first-join: true       # true — только для тех, кто зашёл впервые
+    teleport-after-join: false  # если нужен жёсткий телепорт через N тиков
+    join-delay-ticks: 10
+
+  respawn:
+    # Телепортировать на спавн после смерти (перебивает кровать и якорь)
+    teleport-to-spawn: true
+
+  safety:
+    # Искать безопасную точку (не в блоках, не в лаве)
+    safe-location-search: true
+    # Ловить падающих в бездну и возвращать на спавн
+    void-protection: true
+    void-offset: 8
+    void-cooldown-seconds: 5
+
+  effects:
+    sound:
+      enabled: true
+      name: "entity.enderman.teleport"
+      volume: 0.7
+      pitch: 1.4
+    particles:
+      enabled: true
+      type: "PORTAL"
+      count: 48
+    title:
+      enabled: true
+      fade-in: 10
+      stay: 50
+      fade-out: 15
+
+messages:
+  prefix: "<gradient:#22D3EE:#A855F7><bold>LwSpawn</bold></gradient> <dark_gray>•</dark_gray> "
+
+  no-permission: "<red>У тебя нет прав на это действие."
+  players-only: "<red>Эта команда доступна только игрокам."
+  unknown-spawn: "<red>Спавн <white>%spawn%</white> не найден. <gray>Список: <white>/spawn list</white>"
+  no-spawn: "<red>Спавн ещё не установлен. Поставь его командой <white>/setspawn</white>."
+  no-spawn-permission: "<red>У тебя нет доступа к спавну <white>%spawn%</white>."
+  no-player: "<red>Игрок <white>%player%</white> не в сети."
+
+  warmup: "<gray>Телепорт через <gradient:#22D3EE:#A855F7>%time%</gradient>… <dark_gray>(не двигайся)"
+  warmup-actionbar: "<gradient:#22D3EE:#A855F7>✦</gradient> <white>%time%</white> <gray>до телепорта"
+  warmup-move: "<red>Телепорт отменён: ты сдвинулся."
+  warmup-damage: "<red>Телепорт отменён: ты получил урон."
+  cooldown: "<gray>Подожди ещё <gradient:#22D3EE:#A855F7>%time%</gradient> сек."
+
+  teleported: "<gradient:#22D3EE:#A855F7>✦</gradient> <gray>Ты на спавне <white>%spawn%</white>"
+  others-teleported: "<gradient:#22D3EE:#A855F7>✦</gradient> <gray>Игрок <white>%player%</white> отправлен на спавн <white>%spawn%</white>"
+  void-teleport: "<gray>Бездна тебя не дождалась — вернул на спавн."
+
+  title: "<gradient:#22D3EE:#A855F7><bold>СПАВН</bold></gradient>"
+  subtitle: "<gray>добро пожаловать домой"
+
+  set-spawn: "<gradient:#22D3EE:#A855F7>✦</gradient> <gray>Спавн <white>%spawn%</white> установлен: <white>%world% %x% %y% %z%</white>"
+  set-world-spawn: "<gray>Точка появления мира <white>%world%</white> обновлена."
+  invalid-name: "<red>Название спавна: только буквы, цифры, «_» и «-», до 32 символов."
+
+  list-header: "<gradient:#22D3EE:#A855F7><bold>Спавны</bold></gradient> <dark_gray>(%count%)"
+  list-entry: "<dark_gray>•</dark_gray> <white>%spawn%</white> <dark_gray>—</dark_gray> <gray>%world% %x% %y% %z%"
+  list-empty: "<gray>Спавнов пока нет. Поставь первый: <white>/setspawn</white>"
+
+  reload: "<gradient:#22D3EE:#A855F7>✦</gradient> <gray>Конфигурация перезагружена <dark_gray>(спавнов: <white>%count%</white>)"

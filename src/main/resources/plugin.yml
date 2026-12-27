@@ -1,0 +1,50 @@
+name: LwSpawn
+version: '${project.version}'
+main: ru.decryptovsky.lwspawn.LwSpawnPlugin
+api-version: '1.21'
+authors: [decryptovsky]
+description: Красивый спавн с градиентами, тёплым телепортом и правами LuckPerms
+author: InkVortexOff
+softdepend: [LuckPerms]
+
+commands:
+  spawn:
+    description: Телепортирует на спавн
+    usage: /spawn [название|игрок]
+    aliases: [lwspawn, spawnlw]
+  setspawn:
+    description: Устанавливает точку спавна
+    usage: /setspawn [название] [-w]
+  spawnreload:
+    description: Перезагружает конфигурацию LwSpawn
+    usage: /spawnreload
+    aliases: [lwspawnreload]
+
+permissions:
+  lwspawn.use:
+    description: Базовый доступ к команде /spawn
+    default: true
+  lwspawn.setspawn:
+    description: Доступ к команде /setspawn
+    default: op
+  lwspawn.others:
+    description: Телепортация других игроков на спавн
+    default: op
+  lwspawn.reload:
+    description: Перезагрузка конфигурации
+    default: op
+  lwspawn.bypass.cooldown:
+    description: Игнорировать кулдаун телепорта
+    default: op
+  lwspawn.bypass.warmup:
+    description: Игнорировать задержку телепорта
+    default: op
+  lwspawn.admin:
+    description: Все административные права LwSpawn
+    default: op
+    children:
+      lwspawn.setspawn: true
+      lwspawn.others: true
+      lwspawn.reload: true
+      lwspawn.bypass.cooldown: true
+      lwspawn.bypass.warmup: true
